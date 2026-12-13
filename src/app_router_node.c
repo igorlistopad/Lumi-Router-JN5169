@@ -100,9 +100,10 @@ PUBLIC void APP_vInitialiseRouter(void)
         DBG_vPrintf(TRACE_APP, "ZPS: Initialisation failed status=%02x\n", eZpsStatus);
     }
 
-#ifdef BOARD_DGNWG05LM
+#if defined(BOARD_DGNWG05LM) || defined(BOARD_DGNWG02LM)
     /* Set TX power to +10 dBm, the maximum supported by JN5169,
      * as used by the original Zigbee module firmware in the Xiaomi DGNWG05LM gateway.
+     * DGNWG02LM is assumed to have no external FEM on the JN5169, so the same limit applies.
      * Apply after stack initialisation, which resets the MAC and PHY. */
     eAppApiPlmeSet(PHY_PIB_ATTR_TX_POWER, 10);
 #endif
