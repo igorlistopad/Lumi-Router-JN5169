@@ -9,7 +9,7 @@ These instructions assume **OpenWrt** is already installed on the gateway. If no
 | Device | Firmware file |
 |---|---|
 | Xiaomi DGNWG05LM | `LumiRouter-DGNWG05LM.bin` |
-| Xiaomi DGNWG02LM | `LumiRouter-DGNWG02LM.bin` (flash via external UART programmer, serial commands disabled) |
+| Xiaomi DGNWG02LM | `LumiRouter-DGNWG02LM.bin` (flash via external UART programmer or the replacement firmware of the Wi-Fi chip) |
 | Aqara ZHWG11LM | `LumiRouter-ZHWG11LM.bin` |
 
 **Web interface**

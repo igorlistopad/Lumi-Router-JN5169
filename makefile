@@ -9,14 +9,10 @@ BOARD ?=
 CFLAGS += -DBOARD_$(BOARD)
 
 # Serial commands (jntool reset / erase PDM) on UART0.
-# On DGNWG02LM, UART0 is wired to the Marvell Wi-Fi MCU running stock firmware,
-# whose own serial frames must not reset or erase the router, so they are
-# disabled there by default.
-ifeq ($(BOARD), DGNWG02LM)
-SERIAL_COMMANDS ?= 0
-else
+# On DGNWG02LM, UART0 is wired to the Marvell Wi-Fi MCU. Its replacement
+# firmware uses these commands. With the Marvell chip on Xiaomi firmware build
+# with SERIAL_COMMANDS=0: its serial frames could reset or erase the router.
 SERIAL_COMMANDS ?= 1
-endif
 CFLAGS += -DSERIAL_COMMANDS=$(SERIAL_COMMANDS)
 
 # Application version
