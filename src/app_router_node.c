@@ -218,6 +218,29 @@ PUBLIC void APP_cbTimerNetworkRetry(void *pvParam)
 }
 
 /**
+ * @brief Describes the network state as text for the serial command.
+ */
+PUBLIC const char *APP_pcGetNetworkState(void)
+{
+    static char acJoined[] = "Network: joined 00";
+    uint8 u8Channel;
+
+    switch (eNodeState) {
+    case E_NODE_JOINED:
+        u8Channel = ZPS_u8AplZdoGetRadioChannel();
+        acJoined[sizeof(acJoined) - 3U] = (char)('0' + ((u8Channel / 10U) % 10U));
+        acJoined[sizeof(acJoined) - 2U] = (char)('0' + (u8Channel % 10U));
+        return acJoined;
+
+    case E_NODE_REJOIN_REQUIRED:
+        return "Network: rejoining";
+
+    default:
+        return "Network: searching";
+    }
+}
+
+/**
  * @brief Initialises BDB attributes and registers the event queue.
  */
 PRIVATE void APP_vBdbInit(void)
