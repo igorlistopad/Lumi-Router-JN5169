@@ -64,8 +64,10 @@ PUBLIC void APP_vMainLoop(void)
         /* Dispatches expired software-timer callbacks */
         ZTIMER_vTask();
 
+#if SERIAL_COMMANDS
         /* Processes serial Rx message queue */
         APP_vProcessSerialRx();
+#endif
 
         /* Reload the watchdog after one complete pass of cooperative processing.
          * If this loop stops making progress, the watchdog resets the device. */

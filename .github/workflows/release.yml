@@ -45,6 +45,7 @@ jobs:
       shell: bash
       run: |
         sha256sum firmware/LumiRouter-DGNWG05LM.bin | awk '{print "xiaomi=" $1}' >> "$GITHUB_OUTPUT"
+        sha256sum firmware/LumiRouter-DGNWG02LM.bin | awk '{print "xiaomi2=" $1}' >> "$GITHUB_OUTPUT"
         sha256sum firmware/LumiRouter-ZHWG11LM.bin | awk '{print "aqara=" $1}' >> "$GITHUB_OUTPUT"
 
     - name: Create draft release
@@ -58,7 +59,11 @@ jobs:
           | Device | File | SHA-256 |
           |---|---|---|
           | Xiaomi DGNWG05LM | `LumiRouter-DGNWG05LM.bin` | `${{ steps.checksums.outputs.xiaomi }}` |
+          | Xiaomi DGNWG02LM | `LumiRouter-DGNWG02LM.bin` | `${{ steps.checksums.outputs.xiaomi2 }}` |
           | Aqara ZHWG11LM | `LumiRouter-ZHWG11LM.bin` | `${{ steps.checksums.outputs.aqara }}` |
+
+          The firmware contains the Zigbee stack of the NXP JN-SW-4170 SDK, copyright NXP B.V. NXP licenses it
+          solely and exclusively for use on NXP products such as the JN5169, and provides it "as is", without any warranty.
 
           Built with GitHub Actions: [#${{ github.run_id }}][build-run].
 

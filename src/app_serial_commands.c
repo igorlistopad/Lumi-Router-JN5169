@@ -8,6 +8,7 @@
 /* Application */
 #include "app_main.h"
 #include "app_pdm.h"
+#include "app_router_node.h"
 #include "app_serial_commands.h"
 #include "app_uart.h"
 
@@ -32,6 +33,8 @@
 
 /* Serial link message types */
 enum {
+    E_SC_MSG_GET_NETWORK_STATE = 0x0009,
+    E_SC_MSG_GET_VERSION = 0x000A,
     E_SC_MSG_RESET = 0x0011,
     E_SC_MSG_ERASE_PERSISTENT_DATA = 0x0012
 };
@@ -141,6 +144,14 @@ PRIVATE void APP_vProcessCommand(uint8 u8Command)
     DBG_vPrintf(TRACE_SERIAL, "Serial: RX command=%02x\n", u8Command);
 
     switch (u8Command) {
+    case E_SC_MSG_GET_NETWORK_STATE:
+        APP_vSendSerialMessage(APP_pcGetNetworkState());
+        break;
+
+    case E_SC_MSG_GET_VERSION:
+        APP_vSendSerialMessage("Version: " VERSION_STRING);
+        break;
+
     case E_SC_MSG_RESET:
         APP_vSendSerialMessage("Reset...........");
         vAHI_SwReset();

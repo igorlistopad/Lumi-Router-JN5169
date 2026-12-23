@@ -92,8 +92,10 @@ PRIVATE void APP_vInitialise(void)
     /* Initialise the Persistent Data Manager. */
     APP_PDM_bInitialise();
 
+#if SERIAL_COMMANDS
     /* Initialise the UART peripheral */
     UART_vInit();
+#endif
 
 #if TRACE_APP
     /* Register a callback function for extended error handling */

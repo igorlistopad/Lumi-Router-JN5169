@@ -68,6 +68,12 @@ enum {
 #define BAS_MODEL_ID_STRING "openlumi.gw_router.dgnwg05lm"
 #endif
 
+#ifdef BOARD_DGNWG02LM
+/* Reuse the DGNWG05LM model ID: same chip and firmware features, so Zigbee2MQTT
+ * and ZHA recognise the router without an external converter. */
+#define BAS_MODEL_ID_STRING "openlumi.gw_router.dgnwg05lm"
+#endif
+
 #ifdef BOARD_ZHWG11LM
 #define BAS_MODEL_ID_STRING "openlumi.gw_router.zhwg11lm"
 #endif

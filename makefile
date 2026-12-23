@@ -3,13 +3,20 @@
 # Application target name
 TARGET = LumiRouter
 
-# Target board: DGNWG05LM (Xiaomi) or ZHWG11LM (Aqara).
+# Target board: DGNWG05LM (Xiaomi), DGNWG02LM (Xiaomi Gateway 2 CN) or ZHWG11LM (Aqara).
 # Objects are shared in build/: run make clean before switching boards.
 BOARD ?=
 CFLAGS += -DBOARD_$(BOARD)
 
+# Serial commands (jntool reset / erase PDM) on UART0.
+# On DGNWG02LM, UART0 is wired to the Marvell Wi-Fi MCU. Its replacement
+# firmware uses these commands. With the Marvell chip on Xiaomi firmware build
+# with SERIAL_COMMANDS=0: its serial frames could reset or erase the router.
+SERIAL_COMMANDS ?= 1
+CFLAGS += -DSERIAL_COMMANDS=$(SERIAL_COMMANDS)
+
 # Application version
-VERSION_STRING ?= 26.10.0
+VERSION_STRING ?= 26.10.0.2
 CFLAGS         += -DVERSION_STRING=\"$(VERSION_STRING)\"
 
 # Application build date
@@ -191,10 +198,12 @@ $(APP_BLD_DIR)/$(GENERATED_FILE_NAME).bin: $(APP_BLD_DIR)/$(GENERATED_FILE_NAME)
 pre-build:
 ifeq ($(BOARD), DGNWG05LM)
 	$(info Target board: Xiaomi DGNWG05LM)
+else ifeq ($(BOARD), DGNWG02LM)
+	$(info Target board: Xiaomi DGNWG02LM)
 else ifeq ($(BOARD), ZHWG11LM)
 	$(info Target board: Aqara ZHWG11LM)
 else
-	$(error Use make BOARD=DGNWG05LM or make BOARD=ZHWG11LM)
+	$(error Use make BOARD=DGNWG05LM, make BOARD=DGNWG02LM or make BOARD=ZHWG11LM)
 endif
 ifeq ($(wildcard $(SDK_BASE_DIR)/Stack), )
 	$(error Please check sdk directory)
